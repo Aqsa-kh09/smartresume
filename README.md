@@ -1,3 +1,4 @@
+
 # SmartResume AI
 
 Paste a resume and a job description, get a fit score, a keyword-match score, key gaps, and
@@ -69,3 +70,4 @@ equivalent OpenAI SDK call — the rest of the app (scoring, JSON shape, fronten
   structured fit score, strengths, gaps, and rewritten bullets as JSON.
 - **Serving:** FastAPI serves both the API and the static frontend from one process — one
   deployable service, no separate frontend host needed.
+
