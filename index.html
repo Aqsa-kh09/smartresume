@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SmartResume AI</title>
+<style>
+  :root {
+    --paper: #FAF8F3;
+    --ink: #1B2A4A;
+    --ink-soft: #4A5878;
+    --line: #D8D3C4;
+    --accent: #2F6F5E;
+    --accent-soft: #E4EFEC;
+    --warn: #B4552E;
+    --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    --serif: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.5;
+  }
+  header {
+    padding: 2.4rem 2rem 1.4rem;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+  }
+  header .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  header h1 {
+    font-family: var(--serif);
+    font-weight: normal;
+    font-size: 2.3rem;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  header p {
+    color: var(--ink-soft);
+    max-width: 40rem;
+    margin: 0.6rem auto 0;
+    font-size: 0.95rem;
+  }
+  main {
+    max-width: 78rem;
+    margin: 0 auto;
+    padding: 2.2rem 2rem 4rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6rem;
+  }
+  @media (max-width: 800px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  .field label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 0.5rem;
+  }
+  textarea {
+    width: 100%;
+    min-height: 15rem;
+    padding: 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: white;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    color: var(--ink);
+    resize: vertical;
+  }
+  textarea:focus, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  .actions {
+    text-align: center;
+    margin: 1.8rem 0;
+  }
+  button#analyzeBtn {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 0.85rem 2.2rem;
+    font-size: 0.95rem;
+    font-family: var(--sans);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  button#analyzeBtn:hover { background: var(--accent); }
+  button#analyzeBtn:disabled { background: #ADA795; cursor: not-allowed; }
+
+  .error {
+    max-width: 40rem;
+    margin: 0 auto 1rem;
+    padding: 0.7rem 1rem;
+    background: #FBEAE2;
+    border: 1px solid var(--warn);
+    color: var(--warn);
+    border-radius: 4px;
+    font-size: 0.88rem;
+    display: none;
+  }
+
+  #results { display: none; margin-top: 2.5rem; }
+  .score-row {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.4rem;
+  }
+  .gauge-block { text-align: center; }
+  .gauge-caption {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 0.4rem;
+  }
+  .gauge-value {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+  }
+
+  .panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.4rem;
+  }
+  @media (max-width: 900px) {
+    .panels { grid-template-columns: 1fr; }
+  }
+  .panel {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: white;
+    padding: 1.2rem 1.3rem;
+  }
+  .panel h3 {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 0.8rem;
+    color: var(--accent);
+  }
+  .panel.gaps h3 { color: var(--warn); }
+  .panel ul { margin: 0; padding-left: 1.1rem; font-size: 0.88rem; }
+  .panel li { margin-bottom: 0.5rem; }
+  .panel.bullets li {
+    list-style: none;
+    margin-left: -1.1rem;
+    padding: 0.5rem 0.6rem;
+    background: var(--accent-soft);
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+    font-family: var(--sans);
+  }
+
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Weekend Capstone &middot; NLP / LLM</div>
+  <h1>SmartResume AI</h1>
+  <p>Paste your resume and a target job description. Get a fit score, the gaps holding you back, and bullet points rewritten to close them.</p>
+</header>
+
+<main>
+  <div class="grid">
+    <div class="field">
+      <label for="resume">Your Resume</label>
+      <textarea id="resume" placeholder="Paste your resume text here..."></textarea>
+    </div>
+    <div class="field">
+      <label for="jobdesc">Target Job Description</label>
+      <textarea id="jobdesc" placeholder="Paste the job posting text here..."></textarea>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button id="analyzeBtn" onclick="analyze()">Analyze Fit</button>
+  </div>
+
+  <div class="error" id="errorBox"></div>
+
+  <div id="results">
+    <div class="score-row">
+      <div class="gauge-block">
+        <svg width="140" height="90" viewBox="0 0 140 90" id="gaugeSemantic"></svg>
+        <div class="gauge-value" id="semanticValue">--</div>
+        <div class="gauge-caption">Keyword Match</div>
+      </div>
+      <div class="gauge-block">
+        <svg width="140" height="90" viewBox="0 0 140 90" id="gaugeFit"></svg>
+        <div class="gauge-value" id="fitValue">--</div>
+        <div class="gauge-caption">Overall Fit Score</div>
+      </div>
+    </div>
+
+    <div class="panels">
+      <div class="panel strengths">
+        <h3>Strengths</h3>
+        <ul id="strengthsList"></ul>
+      </div>
+      <div class="panel gaps">
+        <h3>Gaps to Address</h3>
+        <ul id="gapsList"></ul>
+      </div>
+      <div class="panel bullets">
+        <h3>Rewritten Bullets</h3>
+        <ul id="bulletsList"></ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>SmartResume AI &middot; RAG-lite pipeline (TF-IDF match + LLM analysis)</footer>
+
+<script>
+function drawGauge(svgId, value, color) {
+  const svg = document.getElementById(svgId);
+  const cx = 70, cy = 80, r = 60;
+  const pct = Math.max(0, Math.min(100, value)) / 100;
+  const angle = Math.PI * (1 - pct);
+  const x = cx + r * Math.cos(angle);
+  const y = cy - r * Math.sin(angle);
+  const largeArc = pct > 0.5 ? 1 : 0;
+
+  svg.innerHTML = `
+    <path d="M ${cx-r} ${cy} A ${r} ${r} 0 1 1 ${cx+r} ${cy}"
+          fill="none" stroke="#E4E0D4" stroke-width="10" stroke-linecap="round"/>
+    <path d="M ${cx-r} ${cy} A ${r} ${r} 0 ${largeArc} 1 ${x} ${y}"
+          fill="none" stroke="${color}" stroke-width="10" stroke-linecap="round"/>
+  `;
+}
+
+async function analyze() {
+  const resume = document.getElementById('resume').value.trim();
+  const jobdesc = document.getElementById('jobdesc').value.trim();
+  const btn = document.getElementById('analyzeBtn');
+  const errorBox = document.getElementById('errorBox');
+  const results = document.getElementById('results');
+
+  errorBox.style.display = 'none';
+  results.style.display = 'none';
+
+  if (!resume || !jobdesc) {
+    errorBox.textContent = 'Please paste both a resume and a job description.';
+    errorBox.style.display = 'block';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Analyzing...';
+
+  try {
+    const res = await fetch('/api/analyze', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ resume, job_description: jobdesc })
+    });
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error(data.detail || 'Something went wrong.');
+    }
+
+    document.getElementById('semanticValue').textContent = data.semantic_match + '/100';
+    document.getElementById('fitValue').textContent = data.fit_score + '/100';
+    drawGauge('gaugeSemantic', data.semantic_match, '#2F6F5E');
+    drawGauge('gaugeFit', data.fit_score, '#1B2A4A');
+
+    fillList('strengthsList', data.strengths);
+    fillList('gapsList', data.gaps);
+    fillList('bulletsList', data.rewritten_bullets);
+
+    results.style.display = 'block';
+  } catch (err) {
+    errorBox.textContent = err.message;
+    errorBox.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Analyze Fit';
+  }
+}
+
+function fillList(id, items) {
+  const ul = document.getElementById(id);
+  ul.innerHTML = '';
+  (items || []).forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = item;
+    ul.appendChild(li);
+  });
+}
+</script>
+
+</body>
+</html>

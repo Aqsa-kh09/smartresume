@@ -1,0 +1,69 @@
+<svg width="680" height="560" viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+<title>Sentinel LangGraph workflow</title>
+<desc>Monitor detects anomalies and either exits if none are found, or hands off to Diagnose, then Remediate, then Verify. A failed Verify loops back to Diagnose (retry) up to a max retry count, after which it escalates.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#444441" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="680" height="560" fill="#ffffff"/>
+
+<path d="M110,398 C50,398 50,178 110,178" fill="none" stroke="#BA7517" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="48" y="128" font-size="12" fill="#5f5e5a">retry loop</text>
+<text x="48" y="144" font-size="12" fill="#5f5e5a">(verify failed)</text>
+
+<g>
+<rect x="110" y="40" width="180" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="200" y="62" font-size="14" font-weight="500" text-anchor="middle" fill="#26215C">Monitor</text>
+<text x="200" y="80" font-size="12" text-anchor="middle" fill="#3C3489">Detects anomalies</text>
+</g>
+
+<g>
+<rect x="440" y="40" width="160" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="520" y="62" font-size="14" font-weight="500" text-anchor="middle" fill="#2C2C2A">No anomaly</text>
+<text x="520" y="80" font-size="12" text-anchor="middle" fill="#444441">Loop ends</text>
+</g>
+
+<g>
+<rect x="110" y="150" width="180" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="200" y="172" font-size="14" font-weight="500" text-anchor="middle" fill="#26215C">Diagnose</text>
+<text x="200" y="190" font-size="12" text-anchor="middle" fill="#3C3489">Root cause via RAG</text>
+</g>
+
+<g>
+<rect x="110" y="260" width="180" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="200" y="282" font-size="14" font-weight="500" text-anchor="middle" fill="#26215C">Remediate</text>
+<text x="200" y="300" font-size="12" text-anchor="middle" fill="#3C3489">Fixes, with guardrail</text>
+</g>
+
+<g>
+<rect x="110" y="370" width="180" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="200" y="392" font-size="14" font-weight="500" text-anchor="middle" fill="#26215C">Verify</text>
+<text x="200" y="410" font-size="12" text-anchor="middle" fill="#3C3489">Checks fix worked</text>
+</g>
+
+<g>
+<rect x="440" y="370" width="160" height="56" rx="8" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
+<text x="520" y="392" font-size="14" font-weight="500" text-anchor="middle" fill="#173404">Resolved</text>
+<text x="520" y="410" font-size="12" text-anchor="middle" fill="#27500A">Verify passed</text>
+</g>
+
+<g>
+<rect x="440" y="460" width="160" height="56" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="520" y="482" font-size="14" font-weight="500" text-anchor="middle" fill="#501313">Escalate</text>
+<text x="520" y="500" font-size="12" text-anchor="middle" fill="#791F1F">Retries exhausted</text>
+</g>
+
+<line x1="200" y1="96" x2="200" y2="150" stroke="#444441" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="200" y="127" font-size="12" text-anchor="middle" fill="#5f5e5a">anomaly detected</text>
+
+<line x1="290" y1="68" x2="440" y2="68" stroke="#444441" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="365" y="62" font-size="12" text-anchor="middle" fill="#5f5e5a">no anomaly</text>
+
+<line x1="200" y1="206" x2="200" y2="260" stroke="#444441" stroke-width="1" marker-end="url(#arrow)"/>
+<line x1="200" y1="316" x2="200" y2="370" stroke="#444441" stroke-width="1" marker-end="url(#arrow)"/>
+
+<line x1="290" y1="398" x2="440" y2="398" stroke="#444441" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="365" y="392" font-size="12" text-anchor="middle" fill="#5f5e5a">verify passed</text>
+
+<path d="M200,426 L200,488 L440,488" fill="none" stroke="#444441" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="320" y="482" font-size="12" text-anchor="middle" fill="#5f5e5a">retries exhausted</text>
+</svg>

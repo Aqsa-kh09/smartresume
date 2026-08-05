@@ -1,0 +1,84 @@
+<svg width="680" height="420" viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+<title>Sentinel agent hierarchy and MCP gateway</title>
+<desc>Four CrewAI agents (Monitor, Diagnostician, Remediation, Data Intelligence) all connect exclusively through the Sentinel MCP server, which exposes four tools backed by logs, a simulated command executor, a knowledge base, and the telemetry database.</desc>
+<defs>
+<marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#444441" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="680" height="420" fill="#ffffff"/>
+
+<g>
+<rect x="40" y="30" width="140" height="56" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text x="110" y="52" font-size="14" font-weight="500" text-anchor="middle" fill="#4A1B0C">Monitor</text>
+<text x="110" y="70" font-size="12" text-anchor="middle" fill="#712B13">Agent</text>
+</g>
+<g>
+<rect x="195" y="30" width="140" height="56" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text x="265" y="52" font-size="14" font-weight="500" text-anchor="middle" fill="#4A1B0C">Diagnostician</text>
+<text x="265" y="70" font-size="12" text-anchor="middle" fill="#712B13">Agent</text>
+</g>
+<g>
+<rect x="350" y="30" width="140" height="56" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text x="420" y="52" font-size="14" font-weight="500" text-anchor="middle" fill="#4A1B0C">Remediation</text>
+<text x="420" y="70" font-size="12" text-anchor="middle" fill="#712B13">Agent</text>
+</g>
+<g>
+<rect x="505" y="30" width="140" height="56" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text x="575" y="52" font-size="14" font-weight="500" text-anchor="middle" fill="#4A1B0C">Data Intelligence</text>
+<text x="575" y="70" font-size="12" text-anchor="middle" fill="#712B13">Agent</text>
+</g>
+
+<line x1="110" y1="86" x2="110" y2="130" stroke="#444441" stroke-width="1" marker-end="url(#arrow2)"/>
+<line x1="265" y1="86" x2="265" y2="130" stroke="#444441" stroke-width="1" marker-end="url(#arrow2)"/>
+<line x1="420" y1="86" x2="420" y2="130" stroke="#444441" stroke-width="1" marker-end="url(#arrow2)"/>
+<line x1="575" y1="86" x2="575" y2="130" stroke="#444441" stroke-width="1" marker-end="url(#arrow2)"/>
+
+<g>
+<rect x="40" y="130" width="600" height="70" rx="14" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="60" y="160" font-size="14" font-weight="500" fill="#042C53">Sentinel MCP server</text>
+<text x="60" y="180" font-size="12" fill="#0C447C">the only sanctioned entry point to the system</text>
+</g>
+
+<g>
+<rect x="55" y="240" width="140" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="125" y="266" font-size="13" font-weight="500" text-anchor="middle" fill="#04342C">get_system_logs</text>
+</g>
+<g>
+<rect x="210" y="240" width="150" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="285" y="266" font-size="13" font-weight="500" text-anchor="middle" fill="#04342C">execute_system_command</text>
+</g>
+<g>
+<rect x="375" y="240" width="150" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="450" y="266" font-size="13" font-weight="500" text-anchor="middle" fill="#04342C">query_knowledge_base</text>
+</g>
+<g>
+<rect x="540" y="240" width="100" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="590" y="266" font-size="13" font-weight="500" text-anchor="middle" fill="#04342C">query_database</text>
+</g>
+
+<line x1="125" y1="200" x2="125" y2="240" stroke="#444441" stroke-width="1" marker-end="url(#arrow2)"/>
+<line x1="285" y1="200" x2="285" y2="240" stroke="#444441" stroke-width="1" marker-end="url(#arrow2)"/>
+<line x1="450" y1="200" x2="450" y2="240" stroke="#444441" stroke-width="1" marker-end="url(#arrow2)"/>
+<line x1="590" y1="200" x2="590" y2="240" stroke="#444441" stroke-width="1" marker-end="url(#arrow2)"/>
+
+<g>
+<rect x="55" y="330" width="140" height="44" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="125" y="356" font-size="12" text-anchor="middle" fill="#444441">logs table</text>
+</g>
+<g>
+<rect x="210" y="330" width="150" height="44" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="285" y="356" font-size="12" text-anchor="middle" fill="#444441">guardrailed simulator</text>
+</g>
+<g>
+<rect x="375" y="330" width="150" height="44" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="450" y="356" font-size="12" text-anchor="middle" fill="#444441">runbook RAG index</text>
+</g>
+<g>
+<rect x="540" y="330" width="100" height="44" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="590" y="356" font-size="12" text-anchor="middle" fill="#444441">telemetry DB</text>
+</g>
+
+<line x1="125" y1="284" x2="125" y2="330" stroke="#444441" stroke-width="1" marker-end="url(#arrow2)"/>
+<line x1="285" y1="284" x2="285" y2="330" stroke="#444441" stroke-width="1" marker-end="url(#arrow2)"/>
+<line x1="450" y1="284" x2="450" y2="330" stroke="#444441" stroke-width="1" marker-end="url(#arrow2)"/>
+<line x1="590" y1="284" x2="590" y2="330" stroke="#444441" stroke-width="1" marker-end="url(#arrow2)"/>
+</svg>
